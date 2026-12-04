@@ -1,0 +1,39 @@
+opam-version: "2.0"
+synopsis: "Chrome trace event generation library"
+description:
+  "This library offers no backwards compatibility guarantees. Use at your own risk."
+maintainer: ["Jane Street Group, LLC <opensource@janestreet.com>"]
+authors: ["Jane Street Group, LLC <opensource@janestreet.com>"]
+license: "MIT"
+homepage: "https://github.com/ocaml/dune"
+doc: "https://dune.readthedocs.io/"
+bug-reports: "https://github.com/ocaml/dune/issues"
+depends: [
+  "dune" {>= "3.25"}
+  "ocaml" {>= "4.14"}
+  "odoc" {with-doc}
+]
+dev-repo: "git+https://github.com/ocaml/dune.git"
+x-maintenance-intent: ["(latest)"]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@doc" {with-doc}
+  ]
+]
+url {
+  src:
+    "https://github.com/SkyLabsAI/dune/archive/refs/tags/3.26.0+sl.20261204.tar.gz"
+  checksum: [
+    "sha256=dad146bb4884692e648b0fe3f092a07245837cbb3c7f1d11a8076da3478f4d3a"
+    "sha512=204dfd83139aa5cd1369b617b3d480ac3d5bb90c4ed3685ce4f73d0fec0b9cf33e3f5fc680c30a2b0e77e3f346bd253885451804c4760a1110474ba1b5c2c95b"
+  ]
+}
+x-commit-hash: "17a63ff035aeb30024f9271093d74d7b5ef3969a"
